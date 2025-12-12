@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    .card { padding: 10px 20px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Dashboard</h1>
+
+  <div class="card">Usuarios registrados: <strong><%= totalUsuarios %></strong></div>
+  <div class="card">Publicaciones totales: <strong><%= totalPublicaciones %></strong></div>
+  <div class="card">Likes totales: <strong><%= totalLikes %></strong></div>
+
+  <h2>Últimos usuarios</h2>
+  <ul>
+    <% ultimosUsuarios.forEach(u => { %>
+      <li><%= u.username %> - <%= u.email %></li>
+    <% }) %>
+  </ul>
+
+  <h2>Agregar usuario</h2>
+  <form action="/usuario" method="POST">
+    <input type="text" name="username" placeholder="Nombre de usuario" required>
+    <input type="email" name="email" placeholder="Correo">
+    <button type="submit">Crear usuario</button>
+  </form>
+</body>
+</html>
